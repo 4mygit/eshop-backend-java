@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -17,8 +18,8 @@ public class UserService {
         userDaoInt = theUserDaoInt;
     }
 
-   public List<User> findAll(){
-        return userDaoInt.findAll();
+   public Optional<User> findAll(String email, String password){
+        return userDaoInt.findByEmailAndPassword(email,password);
    }
 
 }

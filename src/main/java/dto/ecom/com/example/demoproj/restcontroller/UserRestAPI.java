@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/v1/api")
@@ -27,10 +28,11 @@ public class UserRestAPI {
 
 
     @PostMapping ("/userlogin")
-    public ResponseEntity<List<User>> findAll(){
+    public ResponseEntity<Optional<User>> findAll(@RequestBody User request){
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(userService.findAll());
+        return ResponseEntity.status(200)
+                .body(userService.findAll( request.getEmail(),
+                        request.getPassword()));
         // or    return new ResponseEntity<>(dbEmployee, HttpStatus.CREATED);
 
     }
