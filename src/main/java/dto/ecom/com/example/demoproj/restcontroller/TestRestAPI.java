@@ -19,6 +19,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/v1/api")
+@CrossOrigin(origins = "http://localhost:3000") // Applies to all methods in this controller
 public class TestRestAPI {
 
     private CategoryService categoryService;

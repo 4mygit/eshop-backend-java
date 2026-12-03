@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:3000") // Applies to all methods in this controller
 @RequestMapping("/v1/api")
-@CrossOrigin(origins = "http://localhost:8080") // Applies to all methods in this controller
 
 public class UserRestAPI {
 
