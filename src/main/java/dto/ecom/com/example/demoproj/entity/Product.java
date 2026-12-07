@@ -12,6 +12,8 @@ public class Product {
         this.categoryid = categoryid;
     }
 
+    public Product() {
+    }
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "productid")
