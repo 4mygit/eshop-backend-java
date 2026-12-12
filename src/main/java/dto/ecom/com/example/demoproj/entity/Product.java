@@ -5,11 +5,12 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "product")
 public class Product {
-
-    public Product(int productid, String productname, int categoryid) {
+     public Product(int productid, String productname, int categoryid, String image, float price) {
         this.productid = productid;
         this.productname = productname;
         this.categoryid = categoryid;
+        this.image = image;
+        this.price = price;
     }
 
     public Product() {
@@ -24,6 +25,13 @@ public class Product {
 
     @Column(name = "categoryid")
     private int categoryid;
+
+    @Column(name = "price")
+    private float price;
+
+    @Column(name = "image")
+    private String image;
+
 
     public int getProductid() {
         return productid;
@@ -47,5 +55,21 @@ public class Product {
 
     public void setCategoryid(int categoryid) {
         this.categoryid = categoryid;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public float getPrice() {
+        return price;
+    }
+
+    public void setPrice(float price) {
+        this.price = price;
     }
 }
